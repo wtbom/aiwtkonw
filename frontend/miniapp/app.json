@@ -1,0 +1,29 @@
+{
+    "pages": [
+        "pages/chat/chat",
+        "pages/docs/docs"
+    ],
+    "window": {
+        "navigationBarBackgroundColor": "#1677ff",
+        "navigationBarTitleText": "AI 知识库",
+        "navigationBarTextStyle": "white",
+        "backgroundColor": "#f5f5f5"
+    },
+    "tabBar": {
+        "color": "#999999",
+        "selectedColor": "#1677ff",
+        "backgroundColor": "#ffffff",
+        "borderStyle": "black",
+        "list": [
+            {
+                "pagePath": "pages/chat/chat",
+                "text": "对话"
+            },
+            {
+                "pagePath": "pages/docs/docs",
+                "text": "文档"
+            }
+        ]
+    },
+    "style": "v2"
+}

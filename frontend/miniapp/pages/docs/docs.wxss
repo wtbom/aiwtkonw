@@ -1,0 +1,143 @@
+/* pages/docs/docs.wxss */
+.container {
+    padding: 24rpx;
+}
+
+.card {
+    background: white;
+    border-radius: 20rpx;
+    padding: 30rpx;
+    margin-bottom: 24rpx;
+    box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.05);
+}
+
+.card-title {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20rpx;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title-text { flex: 1; }
+.arrow { color: #999; font-size: 24rpx; }
+
+/* 上传区域 */
+.upload-card {
+    padding: 0;
+    overflow: hidden;
+}
+.upload-area {
+    border: 2rpx dashed #d9d9d9;
+    border-radius: 20rpx;
+    padding: 60rpx 40rpx;
+    text-align: center;
+    background: #fafafa;
+    margin: 24rpx;
+}
+.upload-icon { font-size: 80rpx; margin-bottom: 16rpx; }
+.upload-text { font-size: 28rpx; color: #666; margin-bottom: 8rpx; }
+.upload-hint { font-size: 22rpx; color: #bbb; }
+
+/* 爬取表单 */
+.crawl-card { padding: 0; overflow: hidden; }
+.crawl-form {
+    padding: 0 30rpx 24rpx;
+    display: flex;
+    gap: 12rpx;
+}
+.crawl-input {
+    flex: 1;
+    padding: 12rpx 20rpx;
+    border: 1rpx solid #d9d9d9;
+    border-radius: 8rpx;
+    font-size: 26rpx;
+}
+.crawl-btn {
+    background: #1677ff;
+    color: white;
+    font-size: 24rpx;
+    padding: 0 24rpx;
+    border-radius: 8rpx;
+}
+
+/* 文档列表 */
+.doc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24rpx 0;
+    border-bottom: 1rpx solid #f0f0f0;
+}
+.doc-item:last-child { border-bottom: none; }
+
+.doc-info .doc-name {
+    font-size: 28rpx;
+    color: #333;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 6rpx;
+}
+.doc-info .doc-meta {
+    font-size: 22rpx;
+    color: #999;
+}
+.doc-tag {
+    font-size: 20rpx;
+    padding: 4rpx 12rpx;
+    border-radius: 8rpx;
+    margin-right: 12rpx;
+}
+.tag-upload { background: #e6f4ff; color: #1677ff; }
+.tag-crawl { background: #f6ffed; color: #52c41a; }
+
+.doc-actions {
+    display: flex;
+    align-items: center;
+}
+.delete-btn {
+    color: #ff4d4f;
+    font-size: 24rpx;
+    padding: 8rpx 16rpx;
+    border-radius: 8rpx;
+    border: 1rpx solid #ff4d4f;
+}
+
+/* 错误兜底状态 */
+.error-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80rpx 40rpx;
+    background: white;
+    border-radius: 20rpx;
+    margin-bottom: 24rpx;
+}
+.error-icon {
+    font-size: 80rpx;
+    margin-bottom: 20rpx;
+}
+.error-text {
+    font-size: 28rpx;
+    color: #999;
+    text-align: center;
+    margin-bottom: 30rpx;
+}
+.retry-btn {
+    background: #1677ff;
+    color: white;
+    font-size: 26rpx;
+    padding: 12rpx 40rpx;
+    border-radius: 8rpx;
+}
+
+/* 空状态 */
+.empty-state {
+    text-align: center;
+    padding: 60rpx 0;
+}
+.empty-icon { font-size: 80rpx; margin-bottom: 16rpx; }
+.empty-text { font-size: 26rpx; color: #999; }

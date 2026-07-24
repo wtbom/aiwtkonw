@@ -1,0 +1,76 @@
+<!--pages/chat/chat.wxml-->
+<view class="chat-container">
+    <!-- 模式切换 -->
+    <view class="chat-tabs">
+        <view class="chat-tab {{chatMode==='rag'?'active':''}}" bindtap="setChatMode" data-mode="rag">📚 知识库问答</view>
+        <view class="chat-tab {{chatMode==='file'?'active':''}}" bindtap="setChatMode" data-mode="file">📄 文件对话</view>
+    </view>
+
+    <!-- 错误兜底 UI -->
+    <view wx:if="{{hasError}}" class="error-state">
+        <view class="error-icon">⚠️</view>
+        <view class="error-text">{{errorMsg}}</view>
+        <button class="retry-btn" bindtap="onRefresh" size="mini">重新加载</button>
+    </view>
+
+    <!-- 文件选择器 -->
+    <view wx:if="{{!hasError && chatMode==='file' && !currentDocId}}" class="file-selector">
+        <view class="selector-hint">请选择要对话的文件</view>
+        <button class="selector-btn" bindtap="onChooseFile" size="mini">选择文件</button>
+    </view>
+
+    <!-- 会话栏 -->
+    <view wx:if="{{!hasError && chatMode==='file' && currentDocId}}" class="session-bar">
+        <text class="doc-name">📄 {{currentDocId ? '已选择文件' : '未选择文件'}}</text>
+        <view class="session-actions">
+            <text class="action-btn" bindtap="newSession">+ 新建会话</text>
+            <text class="action-btn" bindtap="onClearHistory">清空</text>
+        </view>
+    </view>
+
+    <!-- 消息列表 -->
+    <scroll-view
+        class="chat-messages"
+        scroll-y
+        scroll-into-view="{{scrollIntoView}}"
+        scroll-with-animation
+    >
+        <block wx:for="{{messages}}" wx:key="index">
+            <!-- 用户消息 -->
+            <view wx:if="{{item.role==='user'}}" id="msg-{{index}}" class="chat-msg user">
+                <view class="chat-bubble user-bubble">{{item.content}}</view>
+            </view>
+
+            <!-- AI 消息 -->
+            <view wx:elif="{{item.role==='ai'}}" id="msg-{{index}}" class="chat-msg ai">
+                <view class="chat-bubble ai-bubble">
+                    <rich-text nodes="{{aiHtml[index]}}"></rich-text>
+                </view>
+                <!-- 参考资料标签 -->
+                <view wx:if="{{item.sources && item.sources.length}}" class="source-tags">
+                    <text class="source-label">📖 参考资料:</text>
+                    <block wx:for="{{item.sources}}" wx:key="index" wx:for-item="s">
+                        <text class="source-tag">{{s.title}} [{{index+1}}]</text>
+                    </block>
+                </view>
+            </view>
+
+            <!-- 思考中 -->
+            <view wx:elif="{{item.role==='typing'}}" class="chat-msg ai">
+                <view class="chat-bubble typing-bubble">
+                    <view class="typing-dots">
+                        <view class="dot"></view>
+                        <view class="dot"></view>
+                        <view class="dot"></view>
+                    </view>
+                </view>
+            </view>
+        </block>
+    </scroll-view>
+
+    <!-- 输入栏 -->
+    <view class="chat-input-bar">
+        <input class="input" placeholder="输入你的问题..." value="{{question}}" bindinput="onInput" bindconfirm="onSend" disabled="{{loading}}" />
+        <button class="chat-send-btn" bindtap="onSend" disabled="{{!question || loading}}">发送</button>
+    </view>
+</view>

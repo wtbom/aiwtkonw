@@ -1,0 +1,63 @@
+{
+  "description": "AI 智能知识库小程序",
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "setting": {
+    "bundle": false,
+    "userConfirmedBundleSwitch": false,
+    "urlCheck": false,
+    "scopeDataCheck": false,
+    "coverView": true,
+    "es6": true,
+    "postcss": true,
+    "compileHotReLoad": false,
+    "lazyloadPlaceholderEnable": false,
+    "preloadBackgroundData": false,
+    "minified": true,
+    "autoAudits": false,
+    "newFeature": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "enhance": true,
+    "showShadowRootInWxmlPanel": true,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "disableUseStrict": false,
+    "minifyWXML": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "conditionMode": false,
+    "useApiHook": true,
+    "useApiHostProcess": true,
+    "showCloudRequiredWXLog": false,
+    "enableEngineNative": false,
+    "useIsomorphicRender": false,
+    "useNextLoop": false,
+    "babelPluginComponentAnnotation": false,
+    "babelPresetReactAppNext": false,
+    "useMacroProgram": false,
+    "compileWorklet": false,
+    "localPlugins": false,
+    "useCompilerPlugins": false,
+    "condition": false,
+    "swc": false,
+    "disableSWC": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.16.2",
+  "projectname": "ai-knowledge-base",
+  "condition": {},
+  "editorSettings": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 4
+  },
+  "simulatorPluginLibVersion": {},
+  "editorSetting": {},
+  "appid": "wxe8df294d77c34fe0"
+}

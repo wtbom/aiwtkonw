@@ -1,0 +1,6 @@
+{
+    "name": "ai-knowledge-base",
+    "version": "1.0.0",
+    "description": "AI 智能知识库 - RAG 检索增强生成系统",
+    "main": "index.html"
+}

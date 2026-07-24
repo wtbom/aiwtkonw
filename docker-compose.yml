@@ -1,0 +1,53 @@
+version: "3.8"
+
+services:
+  # ── 后端 API ──
+  api:
+    build: ./backend
+    container_name: kb-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data/chroma:/app/data/chroma
+      - ./storage/files:/app/storage/files
+    env_file:
+      - ./backend/.env
+    restart: unless-stopped
+    depends_on:
+      - redis
+      - mysql
+
+  # ── Redis (任务队列 + 缓存) ──
+  redis:
+    image: redis:7-alpine
+    container_name: kb-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  # ── MySQL (元数据 + 对话记录) ──
+  mysql:
+    image: mysql:8.0
+    container_name: kb-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "1"
+      MYSQL_DATABASE: knowledge_base
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./scripts/init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
+
+  # ── 前端 Web 管理后台 ──
+  web-admin:
+    build: ./frontend/admin
+    container_name: kb-web-admin
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  mysql-data:

@@ -1,0 +1,57 @@
+<!--pages/docs/docs.wxml-->
+<view class="container">
+    <!-- 错误兜底 UI -->
+    <view wx:if="{{hasError}}" class="error-state">
+        <view class="error-icon">⚠️</view>
+        <view class="error-text">{{errorMsg}}</view>
+        <button class="retry-btn" bindtap="onRefresh" size="mini">重新加载</button>
+    </view>
+
+    <block wx:else>
+        <!-- 上传区域 -->
+        <view class="card upload-card">
+            <view class="upload-area" bindtap="chooseFile">
+                <view class="upload-icon">📁</view>
+                <view class="upload-text">点击选择文件上传</view>
+                <view class="upload-hint">支持 PDF / Word / Excel / PPT / TXT / Markdown / CSV</view>
+            </view>
+        </view>
+
+        <!-- 爬取网页 -->
+        <view class="card crawl-card">
+            <view class="card-title" bindtap="toggleCrawl">
+                <text class="title-text">🌐 爬取网页</text>
+                <text class="arrow">{{showCrawl ? '▲' : '▼'}}</text>
+            </view>
+            <view wx:if="{{showCrawl}}" class="crawl-form">
+                <input class="crawl-input" placeholder="输入网址，如 https://example.com" value="{{crawlUrl}}" bindinput="onCrawlInput" bindconfirm="doCrawl" />
+                <button class="crawl-btn" bindtap="doCrawl" size="mini">开始爬取</button>
+            </view>
+        </view>
+
+        <!-- 文档列表 -->
+        <view class="card">
+            <view class="card-title">已有文档（{{docs.length}}）</view>
+            <block wx:if="{{docs.length > 0}}">
+                <block wx:for="{{docs}}" wx:key="doc_id">
+                    <view class="doc-item">
+                        <view class="doc-info">
+                            <view>
+                                <span class="doc-tag tag-{{item.source==='upload'?'upload':'crawl'}}">{{item.source==='upload'?'上传':'爬取'}}</span>
+                                <text class="doc-name">{{item.title}}</text>
+                            </view>
+                            <text class="doc-meta">{{item.chunk_count}} 个分块 · {{item.created_at}}</text>
+                        </view>
+                        <view class="doc-actions">
+                            <text class="delete-btn" bindtap="onDeleteDoc" data-id="{{item.doc_id}}" data-title="{{item.title}}">删除</text>
+                        </view>
+                    </view>
+                </block>
+            </block>
+            <view wx:else class="empty-state">
+                <view class="empty-icon">📭</view>
+                <view class="empty-text">暂无文档，请先上传文件或爬取网页</view>
+            </view>
+        </view>
+    </block>
+</view>

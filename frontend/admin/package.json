@@ -1,0 +1,9 @@
+{
+    "name": "kb-admin",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "dev": "npx serve dist -l 3000",
+        "build": "echo 'Static site, no build needed'"
+    }
+}
